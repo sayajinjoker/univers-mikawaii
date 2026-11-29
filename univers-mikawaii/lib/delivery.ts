@@ -23,11 +23,12 @@ export const DELIVERY_OPTIONS: readonly DeliveryOption[] = [
   {
     id: "canada-post",
     label: "Postes Canada",
-    price: 6.9,
-    description: "6,90 $ — livraison postale au Canada.",
+    price: 10,
+    description: "10,00 $ — livraison postale au Canada.",
   },
 ] as const;
 
 export function getDeliveryOption(method: string | null | undefined): DeliveryOption | null {
   return DELIVERY_OPTIONS.find((option) => option.id === method) ?? null;
 }
+

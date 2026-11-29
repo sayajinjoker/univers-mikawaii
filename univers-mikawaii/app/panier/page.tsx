@@ -280,6 +280,18 @@ export default function PanierPage() {
               <fieldset className="mt-8 rounded-2xl bg-white/80 p-4 ring-1 ring-[#f4d0c9]">
                 <legend className="sr-only">Choisissez votre livraison</legend>
                 <p className="mb-3 text-sm font-bold text-[#4a3b47]">Choisissez votre livraison</p>
+                <div className="mb-4 rounded-xl bg-[#fff6f3] p-3 text-xs leading-5 text-[#5f4d5d]">
+                  <p className="font-bold text-[#4a3b47]">Délais de livraison</p>
+                  <p className="mt-2">
+                    Les commandes sont expédiées par Postes Canada dans un délai de 1 à 2 jours ouvrables suivant leur réception.
+                  </p>
+                  <p className="mt-2">
+                    Le délai de livraison est estimé entre 2 et 7 jours ouvrables suivant l&apos;expédition. Un numéro de suivi vous sera transmis.
+                  </p>
+                  <p className="mt-2">
+                    Les délais peuvent varier selon la destination, les périodes de fort achalandage et les conditions de livraison de Postes Canada.
+                  </p>
+                </div>
                 <div className="space-y-3">
                   {DELIVERY_OPTIONS.map((option) => (
                     <label key={option.id} className="flex cursor-pointer items-start gap-3 rounded-xl border border-[#f4d0c9] bg-white p-3 transition hover:bg-pink-50">
