@@ -240,7 +240,7 @@ export default function ProductCustomizerPage() {
                 >
                   {(hoveredAudience || audience) === "child" ? (
                     <>
-                      <p className="text-sm font-black text-[#4a3b47]">Collection Enfants — 3 à 10 ans</p>
+                      <p className="text-sm font-black text-[#4a3b47]">Collection Enfants — 3 à 9 ans</p>
                       <p className="mt-1 text-xs leading-5 text-gray-700">
                         Un assortiment de petites surprises colorées et amusantes, spécialement sélectionnées pour les enfants!
                       </p>
@@ -250,7 +250,7 @@ export default function ProductCustomizerPage() {
                     </>
                   ) : (
                     <>
-                      <p className="text-sm font-black text-[#4a3b47]">Collection Ados et adultes — 11 ans et plus</p>
+                      <p className="text-sm font-black text-[#4a3b47]">Collection Ados et adultes — 10 ans et plus</p>
                       <p className="mt-1 text-xs leading-5 text-gray-700">
                         Des surprises mignonnes et tendance pour les plus grands! Papeterie, accessoires et petites découvertes kawaii, dans un style moins enfantin, mais toujours rempli de douceur.
                       </p>
