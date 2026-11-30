@@ -6,6 +6,7 @@ export interface Product {
   description: string;
   secondScoopUpgrade: number;
   articlesPerScoop: [number, number];
+  allowMultipleInCart?: boolean;
 }
 
 export const products: Product[] = [
@@ -17,6 +18,7 @@ export const products: Product[] = [
     description: "Une grande boîte surprise remplie de trésors MiKawaii et de petites merveilles à découvrir.",
     secondScoopUpgrade: 30,
     articlesPerScoop: [20, 40],
+    allowMultipleInCart: false,
   },
   {
     id: 2,
@@ -26,6 +28,7 @@ export const products: Product[] = [
     description: "Une petite boîte surprise avec de petites scoops MiKawaii, idéale pour un petit moment de magie.",
     secondScoopUpgrade: 23,
     articlesPerScoop: [15, 30],
+    allowMultipleInCart: false,
   },
 ];
 
@@ -42,3 +45,8 @@ export function getScoopArticleCount(productId: number, scoopCount: number) {
   if (!product) return 0;
   return product.articlesPerScoop[scoopCount === 2 ? 1 : 0];
 }
+
+export function canAddMultipleUnits(productId: number) {
+  return getProductById(productId)?.allowMultipleInCart ?? true;
+}
+

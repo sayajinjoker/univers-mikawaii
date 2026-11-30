@@ -5,7 +5,7 @@ import { useState } from "react";
 import { ArrowLeft, CreditCard, Minus, Pencil, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { useCart } from "@/lib/cart-context";
 import { DELIVERY_OPTIONS, getDeliveryOption, type DeliveryMethod } from "@/lib/delivery";
-import { getProductById, getScoopArticleCount } from "@/lib/products";
+import { canAddMultipleUnits, getProductById, getScoopArticleCount } from "@/lib/products";
 
 interface CheckoutResponse {
   checkoutUrl?: string;
@@ -155,8 +155,11 @@ export default function PanierPage() {
             </div>
           ) : (
             <div className="space-y-5">
-              {items.map((item) => (
-                <article key={item.id} className="flex max-w-full flex-col gap-4 overflow-hidden rounded-2xl border border-[#f7d9d0] bg-[#fffaf8] p-4 md:flex-row md:items-center">
+              {items.map((item) => {
+                const allowsMultiple = canAddMultipleUnits(item.id);
+
+                return (
+                  <article key={item.id} className="flex max-w-full flex-col gap-4 overflow-hidden rounded-2xl border border-[#f7d9d0] bg-[#fffaf8] p-4 md:flex-row md:items-center">
                   <div className="h-24 w-24 overflow-hidden rounded-2xl bg-gradient-to-br from-pink-100 to-purple-100">
                     <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
                   </div>
@@ -186,23 +189,29 @@ export default function PanierPage() {
                     </div>
 
                     <div className="mt-4 flex items-center justify-between gap-4">
-                      <div className="inline-flex items-center rounded-full border border-[#f4d0c9] bg-white p-1 shadow-sm">
-                        <button
-                          onClick={() => updateQuantity(item.key, item.quantity - 1)}
-                          className="flex h-9 w-9 items-center justify-center rounded-full text-[#d96b7d] transition hover:bg-[#fff1f0]"
-                          aria-label={`Retirer 1 ${item.name}`}
-                        >
-                          <Minus size={16} />
-                        </button>
-                        <span className="min-w-10 text-center text-sm font-bold">{item.quantity}</span>
-                        <button
-                          onClick={() => updateQuantity(item.key, item.quantity + 1)}
-                          className="flex h-9 w-9 items-center justify-center rounded-full text-[#d96b7d] transition hover:bg-[#fff1f0]"
-                          aria-label={`Ajouter 1 ${item.name}`}
-                        >
-                          <Plus size={16} />
-                        </button>
-                      </div>
+                      {allowsMultiple ? (
+                        <div className="inline-flex items-center rounded-full border border-[#f4d0c9] bg-white p-1 shadow-sm">
+                          <button
+                            onClick={() => updateQuantity(item.key, item.quantity - 1)}
+                            className="flex h-9 w-9 items-center justify-center rounded-full text-[#d96b7d] transition hover:bg-[#fff1f0]"
+                            aria-label={`Retirer 1 ${item.name}`}
+                          >
+                            <Minus size={16} />
+                          </button>
+                          <span className="min-w-10 text-center text-sm font-bold">{item.quantity}</span>
+                          <button
+                            onClick={() => updateQuantity(item.key, item.quantity + 1)}
+                            className="flex h-9 w-9 items-center justify-center rounded-full text-[#d96b7d] transition hover:bg-[#fff1f0]"
+                            aria-label={`Ajouter 1 ${item.name}`}
+                          >
+                            <Plus size={16} />
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="inline-flex items-center rounded-full border border-[#f4d0c9] bg-white px-4 py-2 text-sm font-bold text-[#5f4d5d] shadow-sm">
+                          Quantite fixe : 1
+                        </div>
+                      )}
 
                       <span className="text-lg font-black text-[#d96b7d]">
                         {(item.price * item.quantity).toFixed(2)} $
@@ -248,7 +257,8 @@ export default function PanierPage() {
                     )}
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           )}
         </section>

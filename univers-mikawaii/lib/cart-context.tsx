@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { canAddMultipleUnits } from "@/lib/products";
 
 export interface Product {
   id: number;
@@ -8,6 +9,7 @@ export interface Product {
   price: number;
   image: string;
   description: string;
+  allowMultipleInCart?: boolean;
 }
 
 export interface CartCustomization {
@@ -77,9 +79,26 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const addToCart = useCallback((product: Product & { quantity?: number; customization?: CartCustomization }) => {
     setItems((prevItems) => {
-      const quantity = product.quantity ?? 1;
+      const allowsMultiple = product.allowMultipleInCart ?? true;
+      const quantity = allowsMultiple ? (product.quantity ?? 1) : 1;
       const customKey = buildItemKey(product, product.customization);
       const existingItem = prevItems.find((item) => item.key === customKey);
+
+      if (!allowsMultiple) {
+        const existingProductItem = prevItems.find((item) => item.id === product.id);
+        if (existingProductItem) {
+          return [
+            ...prevItems.filter((item) => item.id !== product.id),
+            {
+              ...existingProductItem,
+              ...product,
+              quantity: 1,
+              key: customKey,
+              customization: product.customization,
+            },
+          ];
+        }
+      }
 
       if (existingItem) {
         return prevItems.map((item) =>
@@ -119,7 +138,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     setItems((prevItems) =>
       prevItems.map((item) =>
-        item.key === itemKey ? { ...item, quantity } : item
+        item.key === itemKey
+          ? { ...item, quantity: canAddMultipleUnits(item.id) ? quantity : 1 }
+          : item
       )
     );
   }, [removeFromCart]);
