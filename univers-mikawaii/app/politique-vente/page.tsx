@@ -21,11 +21,10 @@ export default function SalesPolicyPage() {
         </Link>
 
         <article className="mt-8 rounded-[32px] bg-white/90 p-6 shadow-[0_25px_50px_rgba(247,190,180,0.18)] ring-1 ring-pink-100 md:p-10">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-pink-500">Politique commerciale</p>
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-pink-500">L’Univers MiKawaii</p>
           <h1 className="mt-2 text-3xl font-black md:text-4xl">
             Politique de ventes finales, d’échanges et de remboursements
           </h1>
-          <p className="mt-2 text-lg font-bold text-[#d96b7d]">L’Univers MiKawaii</p>
 
           <div className="mt-8 space-y-8 leading-7 text-gray-700">
             <section>
@@ -52,13 +51,13 @@ export default function SalesPolicyPage() {
                 généralement offert pour les motifs suivants :
               </p>
               <ul className="mt-3 list-disc space-y-2 pl-6">
-                <li>Le client n’aime pas un article reçu;</li>
-                <li>Le client aurait préféré une autre couleur, un autre modèle ou un autre personnage;</li>
+                <li>le client n’aime pas un article reçu;</li>
+                <li>le client aurait préféré une autre couleur, un autre modèle ou un autre personnage;</li>
                 <li>
-                  Un article reçu ne correspond pas à ses attentes personnelles, tout en étant conforme à la
+                  un article reçu ne correspond pas à ses attentes personnelles, tout en étant conforme à la
                   description annoncée;
                 </li>
-                <li>Le client reçoit un article en double.</li>
+                <li>le client reçoit un article en double.</li>
               </ul>
               <p className="mt-2">
                 Cette politique s’applique uniquement lorsque la commande respecte les caractéristiques et les
@@ -99,8 +98,12 @@ export default function SalesPolicyPage() {
                 conformément aux garanties légales et aux droits du consommateur.
               </p>
               <p className="mt-2">
-                Selon les circonstances, une réparation, un remplacement, un remboursement ou une autre solution
-                appropriée pourra être proposé.
+                Si le retour d’un article défectueux ou non conforme est requis, L’Univers MiKawaii fournira les
+                instructions nécessaires et assumera les frais de retour applicables.
+              </p>
+              <p className="mt-2">
+                Selon les circonstances, un remplacement, un remboursement ou une autre solution
+                appropriée pourra être proposée.
               </p>
             </section>
 
@@ -129,12 +132,14 @@ export default function SalesPolicyPage() {
 
             <section>
               <h2 className="text-xl font-extrabold text-[#4a3b47]">7. Nous joindre</h2>
-              <Link
-                href="/contact"
-                className="mt-4 inline-flex rounded-full bg-pink-500 px-5 py-3 font-bold text-white"
-              >
-                Contacter L’Univers MiKawaii
-              </Link>
+              <div className="mt-6">
+                <Link
+                  href="/contact"
+                  className="inline-flex rounded-full bg-pink-500 px-5 py-3 font-bold text-white"
+                >
+                  Contacter L’Univers MiKawaii
+                </Link>
+              </div>
             </section>
           </div>
 

@@ -17,9 +17,8 @@ export default function ShippingPage() {
         </Link>
 
         <article className="mt-8 rounded-[32px] bg-white/90 p-6 shadow-[0_25px_50px_rgba(247,190,180,0.18)] ring-1 ring-pink-100 md:p-10">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-pink-500">Expédition</p>
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-pink-500">L’Univers MiKawaii</p>
           <h1 className="mt-2 text-3xl font-black md:text-4xl">Politique de livraison</h1>
-          <p className="mt-2 text-lg font-bold text-[#d96b7d]">L’Univers MiKawaii</p>
 
           <div className="mt-8 space-y-8 leading-7 text-gray-700">
             <section>
@@ -52,15 +51,16 @@ export default function ShippingPage() {
                 préférences transmises par le client.
               </p>
               <p className="mt-2">
-                Le délai habituel de préparation est de <strong>[délai à confirmer] jours ouvrables</strong>. Le
-                délai ou la date de livraison prévu pour la commande est communiqué au client avant la confirmation
-                de son achat.
+                Les commandes sont expédiées par Postes Canada dans un délai de 1 à 2 jours ouvrables suivant leur
+                réception.
               </p>
               <p className="mt-2">
-                Des circonstances particulières, notamment les conditions météorologiques, les périodes de fort
-                achalandage ou les perturbations du transport, peuvent occasionner des retards. En cas de retard ou
-                de non-livraison, les droits du consommateur prévus par la législation applicable demeurent
-                pleinement respectés.
+                Le délai de livraison est estimé entre 2 et 7 jours ouvrables suivant l’expédition. Un numéro de
+                suivi sera transmis au client.
+              </p>
+              <p className="mt-2">
+                Les délais peuvent varier selon la destination, les périodes de fort achalandage et les conditions de
+                livraison de Postes Canada.
               </p>
             </section>
 
@@ -107,9 +107,9 @@ export default function ShippingPage() {
                 possible. Afin de faciliter le traitement de la demande, nous recommandons de fournir :
               </p>
               <ul className="mt-3 list-disc space-y-2 pl-6">
-                <li>Le numéro de commande;</li>
-                <li>Une description du problème;</li>
-                <li>Des photographies de l’emballage, de l’étiquette et des articles endommagés, si possible.</li>
+                <li>le numéro de commande;</li>
+                <li>une description du problème;</li>
+                <li>des photographies de l’emballage, de l’étiquette et des articles endommagés, si possible.</li>
               </ul>
               <p className="mt-2">
                 Chaque situation sera examinée conformément aux garanties légales et aux droits applicables.
@@ -118,9 +118,11 @@ export default function ShippingPage() {
 
             <section>
               <h2 className="text-xl font-extrabold text-[#4a3b47]">8. Nous joindre</h2>
-              <Link href="/contact" className="mt-4 inline-flex rounded-full bg-pink-500 px-5 py-3 font-bold text-white">
-                Contacter L’Univers MiKawaii
-              </Link>
+              <div className="mt-6">
+                <Link href="/contact" className="inline-flex rounded-full bg-pink-500 px-5 py-3 font-bold text-white">
+                  Contacter L’Univers MiKawaii
+                </Link>
+              </div>
             </section>
           </div>
 

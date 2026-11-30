@@ -15,16 +15,16 @@ const sections = [
       <>
         <p>Lorsque vous utilisez notre site Web, nous pouvons recueillir les renseignements nécessaires au traitement de vos demandes et de vos commandes, notamment :</p>
         <ul className="mt-3 list-disc space-y-2 pl-6">
-          <li>Votre nom, votre adresse courriel et vos coordonnées de livraison;</li>
-          <li>Le nom du destinataire d&apos;une commande;</li>
-          <li>Vos préférences de personnalisation et les notes que vous nous transmettez;</li>
-          <li>Les produits sélectionnés, le contenu du panier, les montants et les références de commande;</li>
-          <li>Les messages envoyés à partir de notre formulaire de contact;</li>
-          <li>Vos choix et autorisations concernant la réalisation et la diffusion éventuelle d&apos;une vidéo de votre commande;</li>
-          <li>Certains renseignements techniques nécessaires au fonctionnement et à la sécurité du site.</li>
+          <li>votre nom, votre adresse courriel et vos coordonnées de livraison;</li>
+          <li>le nom du destinataire d&apos;une commande;</li>
+          <li>vos préférences de personnalisation et les notes que vous nous transmettez;</li>
+          <li>les produits sélectionnés, le contenu du panier, les montants et les références de commande;</li>
+          <li>les messages envoyés à partir de notre formulaire de contact;</li>
+          <li>vos choix et autorisations concernant la réalisation et la diffusion éventuelle d&apos;une vidéo de votre commande;</li>
+          <li>certains renseignements techniques nécessaires au fonctionnement et à la sécurité du site.</li>
         </ul>
         <p className="mt-3">Nous limitons la collecte aux renseignements nécessaires aux fins annoncées.</p>
-        <p className="mt-3">Les renseignements relatifs aux cartes de paiement sont traités par Stripe. L’Univers MiKawaii ne reçoit ni ne conserve normalement les numéros complets des cartes bancaires.</p>
+        <p className="mt-3">Les renseignements relatifs aux cartes de paiement sont traités par Stripe. L’Univers MiKawaii ne reçoit ni ne conserve les numéros complets des cartes bancaires.</p>
       </>
     ),
   },
@@ -34,10 +34,10 @@ const sections = [
       <>
         <p>Nous obtenons principalement vos renseignements :</p>
         <ul className="mt-3 list-disc space-y-2 pl-6">
-          <li>Directement de vous, lorsque vous remplissez un formulaire ou effectuez un achat;</li>
-          <li>De Stripe, pour confirmer le statut d&apos;un paiement ou traiter une transaction;</li>
-          <li>De nos prestataires techniques, lorsque cela est nécessaire au fonctionnement du site et à l&apos;envoi des communications;</li>
-          <li>De nos partenaires de livraison, lorsqu&apos;un suivi ou une vérification est nécessaire.</li>
+          <li>directement de vous, lorsque vous remplissez un formulaire ou effectuez un achat;</li>
+          <li>de Stripe, pour confirmer le statut d&apos;un paiement ou traiter une transaction;</li>
+          <li>de nos prestataires techniques, lorsque cela est nécessaire au fonctionnement du site et à l&apos;envoi des communications;</li>
+          <li>de nos partenaires de livraison, lorsqu&apos;un suivi ou une vérification est nécessaire.</li>
         </ul>
         <p className="mt-3">Le contenu de votre panier peut être conservé temporairement dans le stockage de session de votre navigateur afin de faciliter votre navigation.</p>
       </>
@@ -49,14 +49,14 @@ const sections = [
       <>
         <p>Nous utilisons vos renseignements afin de :</p>
         <ul className="mt-3 list-disc space-y-2 pl-6">
-          <li>Traiter et confirmer vos commandes et paiements;</li>
-          <li>Préparer et personnaliser vos boîtes surprises;</li>
-          <li>Expédier les commandes et assurer leur suivi;</li>
-          <li>Vous transmettre les confirmations, factures et renseignements relatifs à vos achats;</li>
-          <li>Répondre à vos questions et demandes;</li>
-          <li>Traiter les réclamations, les problèmes de livraison et les contestations;</li>
-          <li>Respecter nos obligations légales, comptables et fiscales;</li>
-          <li>Assurer la sécurité du site et prévenir les utilisations frauduleuses.</li>
+          <li>traiter et confirmer vos commandes et paiements;</li>
+          <li>préparer et personnaliser vos boîtes surprises;</li>
+          <li>expédier les commandes et assurer leur suivi;</li>
+          <li>vous transmettre les confirmations, factures et renseignements relatifs à vos achats;</li>
+          <li>répondre à vos questions et demandes;</li>
+          <li>traiter les réclamations, les problèmes de livraison et les contestations;</li>
+          <li>respecter nos obligations légales, comptables et fiscales;</li>
+          <li>assurer la sécurité du site et prévenir les utilisations frauduleuses.</li>
         </ul>
         <p className="mt-3">Nous n&apos;utilisons pas vos renseignements personnels à d&apos;autres fins incompatibles sans respecter les exigences légales applicables.</p>
       </>
@@ -84,9 +84,9 @@ const sections = [
         <ul className="mt-3 list-disc space-y-2 pl-6">
           <li>Stripe, pour le traitement des paiements, des factures et la prévention de la fraude;</li>
           <li>Resend, pour la transmission des courriels transactionnels;</li>
-          <li>Notre fournisseur d&apos;hébergement et nos prestataires techniques, pour le fonctionnement du site;</li>
-          <li>Nos transporteurs et fournisseurs d&apos;étiquettes, pour l&apos;expédition et le suivi des colis;</li>
-          <li>Les autorités ou professionnels autorisés, lorsque la loi le permet ou l&apos;exige.</li>
+          <li>notre fournisseur d&apos;hébergement et nos prestataires techniques, pour le fonctionnement du site;</li>
+          <li>nos transporteurs et fournisseurs d&apos;étiquettes, pour l&apos;expédition et le suivi des colis;</li>
+          <li>les autorités ou professionnels autorisés, lorsque la loi le permet ou l&apos;exige.</li>
         </ul>
         <p className="mt-3">Nous limitons les renseignements communiqués à ce qui est nécessaire pour les services concernés.</p>
         <p className="mt-3">Certains prestataires peuvent traiter ou conserver des renseignements à l&apos;extérieur du Québec ou du Canada. Ces communications sont encadrées conformément aux exigences légales applicables, notamment celles relatives à l&apos;évaluation des risques et à la protection des renseignements personnels.</p>
@@ -142,7 +142,7 @@ const sections = [
     content: (
       <>
         <p>Nous conservons les renseignements personnels uniquement pendant la période nécessaire aux fins pour lesquelles ils ont été recueillis, sous réserve de nos obligations légales, fiscales, comptables ou contractuelles.</p>
-        <p className="mt-3">Lorsque leur conservation n&apos;est plus nécessaire, les renseignements sont détruits ou anonymisés conformément aux exigences applicables.</p>
+        <p className="mt-3">Les données sont détruites de façon sécuritaire une fois les délais légaux expirés.</p>
         <p className="mt-3">Certaines informations relatives aux transactions peuvent devoir être conservées pendant une période plus longue pour satisfaire aux obligations légales.</p>
       </>
     ),
@@ -153,12 +153,12 @@ const sections = [
       <>
         <p>Sous réserve des conditions et exceptions prévues par la loi, vous pouvez notamment :</p>
         <ul className="mt-3 list-disc space-y-2 pl-6">
-          <li>Demander l&apos;accès aux renseignements personnels que nous détenons à votre sujet;</li>
-          <li>Demander la rectification de renseignements inexacts, incomplets ou équivoques;</li>
-          <li>Demander des renseignements sur l&apos;utilisation et la communication de vos données;</li>
-          <li>Retirer votre consentement lorsque la loi le permet;</li>
-          <li>Demander la cessation de certaines utilisations ou la suppression de renseignements, lorsque les conditions légales sont réunies;</li>
-          <li>Demander, dans les cas prévus par la loi, la communication de certains renseignements informatisés dans un format technologique structuré et couramment utilisé.</li>
+          <li>demander l&apos;accès aux renseignements personnels que nous détenons à votre sujet;</li>
+          <li>demander la rectification de renseignements inexacts, incomplets ou équivoques;</li>
+          <li>demander des renseignements sur l&apos;utilisation et la communication de vos données;</li>
+          <li>retirer votre consentement lorsque la loi le permet;</li>
+          <li>demander la cessation de certaines utilisations ou la suppression de renseignements, lorsque les conditions légales sont réunies;</li>
+          <li>demander, dans les cas prévus par la loi, la communication de certains renseignements informatisés dans un format technologique structuré et couramment utilisé.</li>
         </ul>
         <p className="mt-3">Les demandes d&apos;accès et de rectification sont traitées dans les délais prévus par la loi, généralement dans les 30 jours suivant leur réception.</p>
         <p className="mt-3">Nous pouvons demander une vérification raisonnable de votre identité avant de communiquer ou de modifier des renseignements.</p>
@@ -169,7 +169,7 @@ const sections = [
     title: "Questions et plaintes",
     content: (
       <>
-        <p>Si vous avez des questions ou des préoccupations concernant la protection de vos renseignements personnels, nous vous invitons à communiquer avec notre responsable de la protection des renseignements personnels.</p>
+        <p>Pour toute question ou demande concernant vos renseignements personnels, vous pouvez communiquer avec notre responsable de la protection des renseignements personnels Michelle Lemelin à l&apos;adresse courriel suivante : univers.mikawaii@hotmail.com</p>
         <p className="mt-3">Vous pouvez également déposer une plainte auprès de la Commission d&apos;accès à l&apos;information du Québec lorsque la situation relève de sa compétence.</p>
         <p className="mt-3">
           Site Web :{" "}
@@ -193,10 +193,12 @@ const sections = [
   {
     title: "Nous joindre",
     content: (
-      <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-pink-500 px-5 py-3 font-bold text-white">
-        <Mail size={18} />
-        Formulaire de contact
-      </Link>
+      <div className="mt-6">
+        <Link href="/contact" className="inline-flex items-center gap-2 rounded-full bg-pink-500 px-5 py-3 font-bold text-white">
+          <Mail size={18} />
+          Formulaire de contact
+        </Link>
+      </div>
     ),
   },
 ];
