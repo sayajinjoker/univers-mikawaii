@@ -25,7 +25,7 @@ export default function AboutPage() {
               </p>
 
               <p>
-                Un beau jour de printemps, Kassie a découvert le concept des Lucky Scoops, ces cuillères surprises remplies de petites découvertes. Enthousiaste, elle a partagé sa trouvaille avec Michelle et, de fil en aiguille, une idée a germé : pourquoi ne pas créer notre propre univers de surprises et partager, à notre façon, de petites étoiles de bonheur?
+                Un beau jour de printemps, Kassie a découvert le concept des Lucky Scoops, ces cuillères surprises remplies de petites découvertes. Enthousiaste, elle a partagé sa trouvaille avec Michelle et, de fil en aiguille, une idée a germé&nbsp;: pourquoi ne pas créer notre propre univers de surprises et partager, à notre façon, de petites étoiles de bonheur?
               </p>
 
               <p>
