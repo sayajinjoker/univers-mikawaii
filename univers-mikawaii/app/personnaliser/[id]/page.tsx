@@ -1,6 +1,6 @@
 "use client";
 
-import { PREFERENCES_MAX_LENGTH } from "@/lib/checkout-pricing";
+import { PREFERENCES_MAX_LENGTH, applyBoxMarkupRoundedUp, computePriceBeforeMarkup } from "@/lib/checkout-pricing";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, Sparkles, Star } from "lucide-react";
@@ -42,7 +42,8 @@ export default function ProductCustomizerPage() {
 
   const finalPrice = useMemo(() => {
     if (!product) return 0;
-    let total = product.price + (scoopCount === 2 ? product.secondScoopUpgrade : 0);
+    const boxAmount = computePriceBeforeMarkup(product.price, scoopCount, product.secondScoopUpgrade);
+    let total = applyBoxMarkupRoundedUp(boxAmount);
     if (surpriseStar) total += 5;
     return total;
   }, [product, scoopCount, surpriseStar]);
@@ -162,7 +163,6 @@ export default function ProductCustomizerPage() {
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-sm font-bold">{option} scoop{option > 1 ? "s" : ""}</span>
-                      {option === 2 && <span className="text-[11px] font-semibold">+{product.secondScoopUpgrade}$</span>}
                     </div>
                     <p className={`mt-0.5 block max-w-full break-words text-xs leading-4 ${scoopCount === option ? "text-pink-50" : "text-gray-600"}`}>
                       {product.articlesPerScoop[option - 1]} articles

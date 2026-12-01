@@ -30,6 +30,18 @@ export interface ResolvedCheckoutItem {
   customization?: CheckoutCustomization;
 }
 
+const BOX_MARKUP_RATE = 0.029;
+
+export function computePriceBeforeMarkup(basePrice: number, scoopCount: number, secondScoopUpgrade = 0) {
+  let total = basePrice;
+  if (scoopCount === 2) total += secondScoopUpgrade;
+  return total;
+}
+
+export function applyBoxMarkupRoundedUp(amount: number) {
+  return Math.ceil(amount * (1 + BOX_MARKUP_RATE));
+}
+
 function normalizeCustomization(customization?: CheckoutCustomization) {
   if (!customization) return undefined;
 
@@ -65,10 +77,10 @@ function normalizeCustomization(customization?: CheckoutCustomization) {
 }
 
 export function computeUnitPrice(basePrice: number, customization?: CheckoutCustomization, secondScoopUpgrade = 0) {
-  if (!customization) return basePrice;
+  if (!customization) return applyBoxMarkupRoundedUp(basePrice);
 
-  let total = basePrice;
-  if (customization.scoopCount === 2) total += secondScoopUpgrade;
+  const boxAmount = computePriceBeforeMarkup(basePrice, customization.scoopCount, secondScoopUpgrade);
+  let total = applyBoxMarkupRoundedUp(boxAmount);
   if (customization.surpriseStar) total += 5;
 
   return total;

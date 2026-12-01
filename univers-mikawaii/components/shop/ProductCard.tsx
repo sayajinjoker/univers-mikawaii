@@ -4,6 +4,7 @@ import { ShoppingCart } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import type { Product } from "@/lib/products";
+import { applyBoxMarkupRoundedUp } from "@/lib/checkout-pricing";
 
 interface ProductCardProps {
   product: Product;
@@ -11,6 +12,7 @@ interface ProductCardProps {
 
 export default function ProductCard({ product }: ProductCardProps) {
   const router = useRouter();
+  const startingPrice = applyBoxMarkupRoundedUp(product.price);
 
   const handleAddToCart = () => {
     router.push(`/personnaliser/${product.id}`);
@@ -37,7 +39,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         <div className="mt-4 flex items-center justify-between">
           <span className="text-2xl font-bold text-pink-500">
-            {product.price.toFixed(2)} $
+            A partir de {startingPrice.toFixed(2)} $
           </span>
 
           <button
