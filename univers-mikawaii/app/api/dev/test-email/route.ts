@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
+import { sendBuyerOrderConfirmation, type StoredOrder } from "@/lib/order-notification";
 
 export const runtime = "nodejs";
 
 /**
- * Dev-only diagnostic endpoint to test Resend email delivery without a full checkout.
+ * Dev-only diagnostic endpoint to test the real confirmation email without checkout.
  * Usage: GET /api/dev/test-email?to=someone@example.com
  * Disabled automatically in production.
  */
@@ -19,41 +20,48 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "Provide ?to=email@example.com" }, { status: 400 });
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  const from = process.env.ORDER_NOTIFICATION_FROM;
+  const now = new Date().toISOString();
+  const testId = `test-${crypto.randomUUID()}`;
+  const order: StoredOrder = {
+    id: testId,
+    status: "paid",
+    currency: "cad",
+    shippingAmount: 0,
+    deliveryMethod: "pickup",
+    deliveryLabel: "Cueillette au Terminus Beauport",
+    createdAt: now,
+    updatedAt: now,
+    buyerEmail: to,
+    stripeSessionId: testId,
+    stripePaymentIntentId: `pi_${testId}`,
+    items: [
+      {
+        id: 2,
+        name: "Petite boîte MiKawaii",
+        unitPrice: 26,
+        quantity: 1,
+        customization: {
+          scoopCount: 1,
+          notes: "Test de l’affichage du courriel de confirmation.",
+          surpriseStar: false,
+          socialMediaVideo: false,
+          recipientName: "Client test",
+          audience: "child",
+        },
+      },
+    ],
+  };
 
-  if (!apiKey || !from) {
-    return NextResponse.json(
-      { error: "Missing RESEND_API_KEY or ORDER_NOTIFICATION_FROM in .env.local" },
-      { status: 500 }
-    );
-  }
-
-  const response = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from,
-      to: [to],
-      subject: "Test email - L’Univers MiKawaii",
-      text: `Ceci est un email de test envoye a ${to} le ${new Date().toISOString()}.`,
-    }),
-  });
-
-  const payload = await response.text();
+  const result = await sendBuyerOrderConfirmation(order, to);
 
   return NextResponse.json(
     {
-      ok: response.ok,
-      status: response.status,
+      ok: result.sent,
       to,
-      from,
-      resendResponse: payload,
+      testOrderId: testId,
+      result,
     },
-    { status: response.ok ? 200 : 502 }
+    { status: result.sent ? 200 : 502 }
   );
 }
 
