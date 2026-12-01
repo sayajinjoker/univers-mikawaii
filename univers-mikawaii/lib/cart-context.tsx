@@ -153,7 +153,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [removeFromCart]);
 
   const clearCart = useCallback(() => {
-    setItems((prevItems) => (prevItems.length === 0 ? prevItems : []));
+    if (typeof window !== "undefined") {
+      window.localStorage.removeItem(CART_STORAGE_KEY);
+      window.sessionStorage.removeItem(CART_STORAGE_KEY);
+    }
+    setItems([]);
   }, []);
 
   const totalItems = items.reduce((sum, item) => sum + item.quantity, 0);

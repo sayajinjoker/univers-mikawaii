@@ -127,7 +127,7 @@ const BADGE_STYLE =
   "display: inline-block; background-color: #ede9fe; color: #6d28d9; border-radius: 999px; padding: 4px 10px; font-size: 12px; margin: 2px 4px 2px 0;";
 const NOTES_STYLE =
   "margin-top: 10px; padding: 10px 12px; background-color: #ffffff; border-left: 3px solid #f0abfc; border-radius: 6px; font-size: 13px; color: #4b5563; word-break: break-word;";
-const TOTALS_ROW_STYLE = "display: flex; justify-content: space-between; padding: 4px 0;";
+const TOTALS_ROW_STYLE = "width: 100%; border-collapse: collapse;";
 const FOOTER_STYLE =
   "padding: 16px 24px; text-align: center; font-size: 12px; color: #9ca3af; background-color: #fdf2f8;";
 
@@ -150,10 +150,12 @@ function buildItemHtml(item: StoredOrderItem, currency: string) {
   return `
     <div style="${ITEM_CARD_STYLE}">
       <div style="display:block;">
-        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; font-weight:700; color:#1f2937;">
-          <span>${item.quantity} × ${escapeHtml(getInvoiceItemName(item))}</span>
-          <span style="white-space:nowrap;">${formatCurrency(item.unitPrice * item.quantity, currency)}</span>
-        </div>
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="width:100%; border-collapse:collapse; font-weight:700; color:#1f2937;">
+          <tr>
+            <td style="padding:0; text-align:left; vertical-align:top;">${item.quantity} × ${escapeHtml(getInvoiceItemName(item))}</td>
+            <td style="padding:0 0 0 12px; text-align:right; vertical-align:top; white-space:nowrap;">${formatCurrency(item.unitPrice * item.quantity, currency)}</td>
+          </tr>
+        </table>
         ${recipientName ? `<div style="margin-top:8px; font-size:13px; color:#be185d; font-weight:600;">Destinataire : ${escapeHtml(recipientName)}</div>` : ""}
         ${badges.length > 0 ? `<div style="margin-top:10px;">${badges.map((badge) => `<span style="${BADGE_STYLE}">${escapeHtml(badge.replace("Video reseaux sociaux", "Vidéo pour réseaux sociaux").replace("Etoile", "Étoile"))}</span>`).join("")}</div>` : ""}
       </div>
@@ -169,15 +171,20 @@ function buildTotalsHtml(order: StoredOrder) {
 
   return `
     <div style="margin-top: 16px; padding-top: 16px; border-top: 1px dashed #e5e7eb;">
-      <div style="${TOTALS_ROW_STYLE} color: #6b7280;">
-        <span>Sous-total</span><span>${formatCurrency(itemsSubtotal, order.currency)}</span>
-      </div>
-      <div style="${TOTALS_ROW_STYLE} color: #6b7280;">
-        <span>${escapeHtml(deliveryLabel)}</span><span>${formatCurrency(order.shippingAmount, order.currency)}</span>
-      </div>
-      <div style="${TOTALS_ROW_STYLE} font-weight: 700; font-size: 16px; color: #1f2937; margin-top: 4px;">
-        <span>Total</span><span>${formatCurrency(total, order.currency)}</span>
-      </div>
+      <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="${TOTALS_ROW_STYLE} color: #6b7280;">
+        <tr>
+          <td style="padding:4px 0; text-align:left;">Sous-total</td>
+          <td style="padding:4px 0 4px 12px; text-align:right; white-space:nowrap;">${formatCurrency(itemsSubtotal, order.currency)}</td>
+        </tr>
+        <tr>
+          <td style="padding:4px 0; text-align:left;">${escapeHtml(deliveryLabel)}</td>
+          <td style="padding:4px 0 4px 12px; text-align:right; white-space:nowrap;">${formatCurrency(order.shippingAmount, order.currency)}</td>
+        </tr>
+        <tr>
+          <td style="padding:8px 0 4px; text-align:left; font-weight: 700; font-size: 16px; color: #1f2937;">Total</td>
+          <td style="padding:8px 0 4px 12px; text-align:right; white-space:nowrap; font-weight: 700; font-size: 16px; color: #1f2937;">${formatCurrency(total, order.currency)}</td>
+        </tr>
+      </table>
     </div>
   `;
 }
