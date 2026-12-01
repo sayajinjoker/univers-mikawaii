@@ -66,6 +66,16 @@ function buildCustomizationMetadata(customization: ResolvedCheckoutItem["customi
   };
 }
 
+function resolveIdempotencyKey(request: Request) {
+  const rawKey = request.headers.get("x-idempotency-key")?.trim();
+  if (!rawKey) {
+    return crypto.randomUUID();
+  }
+
+  // Keep the key stable and bounded for Stripe metadata/client_reference_id fields.
+  return rawKey.slice(0, 120);
+}
+
 export async function POST(request: Request) {
   try {
     const rateLimit = takeRateLimitToken(getClientIp(request), CHECKOUT_RATE_LIMIT);
@@ -120,7 +130,8 @@ export async function POST(request: Request) {
     const currency = (process.env.STRIPE_CURRENCY ?? "cad").toLowerCase();
     const stripe = getStripeServer();
 
-    const orderId = crypto.randomUUID();
+    const idempotencyKey = resolveIdempotencyKey(request);
+    const orderId = idempotencyKey;
 
     const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = resolvedItems.map((item) => ({
       quantity: item.quantity,
@@ -196,7 +207,7 @@ export async function POST(request: Request) {
         client_reference_id: orderId,
       },
       {
-        idempotencyKey: request.headers.get("x-idempotency-key") ?? orderId,
+        idempotencyKey,
       }
     );
 
