@@ -53,15 +53,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    const savedCart = window.sessionStorage.getItem(CART_STORAGE_KEY);
+    // Keep cart across tabs (e.g. policy link opened in a new tab).
+    const savedCart = window.localStorage.getItem(CART_STORAGE_KEY) ?? window.sessionStorage.getItem(CART_STORAGE_KEY);
     if (!savedCart) return;
 
     try {
       const parsedCart = JSON.parse(savedCart) as CartItem[];
       if (Array.isArray(parsedCart)) {
         setItems(parsedCart);
+        window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(parsedCart));
+        window.sessionStorage.removeItem(CART_STORAGE_KEY);
       }
     } catch {
+      window.localStorage.removeItem(CART_STORAGE_KEY);
       window.sessionStorage.removeItem(CART_STORAGE_KEY);
     }
   }, []);
@@ -70,11 +74,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
     if (typeof window === "undefined") return;
 
     if (items.length === 0) {
+      window.localStorage.removeItem(CART_STORAGE_KEY);
       window.sessionStorage.removeItem(CART_STORAGE_KEY);
       return;
     }
 
-    window.sessionStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+    window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(items));
+    // Clean up any previous tab-scoped value to avoid stale reads.
+    window.sessionStorage.removeItem(CART_STORAGE_KEY);
   }, [items]);
 
   const addToCart = useCallback((product: Product & { quantity?: number; customization?: CartCustomization }) => {
