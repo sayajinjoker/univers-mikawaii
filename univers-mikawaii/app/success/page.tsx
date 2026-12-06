@@ -25,10 +25,10 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
     }
   }
 
-  const title = paymentConfirmed ? "Paiement reussi" : "Paiement en attente";
+  const title = paymentConfirmed ? "Paiement réussi" : "Paiement en attente";
   const description = paymentConfirmed
-    ? "Merci pour votre commande. Vous recevrez une confirmation des details de paiement par Stripe."
-    : "Nous n'avons pas encore pu confirmer ce paiement. Si vous avez ete debite, patientez quelques instants puis rechargez cette page.";
+    ? "Merci pour votre commande. Vous recevrez une confirmation des détails de paiement par Stripe."
+    : "Nous n'avons pas encore pu confirmer ce paiement. Si vous avez été débité, patientez quelques instants puis rechargez cette page.";
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#fffaf8] via-[#fff1f4] to-[#fdf7ff] px-6 text-[#4a3b47]">
@@ -47,13 +47,13 @@ export default async function SuccessPage({ searchParams }: SuccessPageProps) {
             href="/boutique"
             className="rounded-full bg-pink-500 px-6 py-3 font-semibold text-white transition hover:bg-pink-600"
           >
-            Retour a la boutique
+            Retour à la boutique
           </Link>
           <Link
             href="/"
             className="rounded-full border border-pink-200 bg-white px-6 py-3 font-semibold text-[#d96b7d] transition hover:bg-pink-50"
           >
-            Aller a l'accueil
+            Aller à l'accueil
           </Link>
         </div>
       </section>

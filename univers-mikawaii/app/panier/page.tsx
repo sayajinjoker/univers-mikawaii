@@ -209,7 +209,7 @@ export default function PanierPage() {
                         </div>
                       ) : (
                         <div className="inline-flex items-center rounded-full border border-[#f4d0c9] bg-white px-4 py-2 text-sm font-bold text-[#5f4d5d] shadow-sm">
-                          Quantite fixe : 1
+                          Quantité fixe : 1
                         </div>
                       )}
 

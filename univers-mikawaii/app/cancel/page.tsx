@@ -9,7 +9,7 @@ export default function CancelPage() {
           <CircleX size={30} />
         </div>
 
-        <h1 className="mt-5 text-3xl font-black">Paiement annule</h1>
+        <h1 className="mt-5 text-3xl font-black">Paiement annulé</h1>
         <p className="mt-3 text-gray-600">
           Votre commande est toujours dans le panier. Vous pouvez reprendre le paiement quand vous voulez.
         </p>

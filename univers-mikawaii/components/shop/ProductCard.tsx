@@ -39,7 +39,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         <div className="mt-4 flex items-center justify-between">
           <span className="text-2xl font-bold text-pink-500">
-            A partir de {startingPrice.toFixed(2)} $
+            À partir de {startingPrice.toFixed(2)} $
           </span>
 
           <button
